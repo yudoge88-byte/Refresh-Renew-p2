@@ -1,0 +1,171 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 14% 4%;
+    --foreground: 220 14% 96%;
+    --card: 220 14% 6%;
+    --card-foreground: 220 14% 96%;
+    --popover: 220 14% 6%;
+    --popover-foreground: 220 14% 96%;
+    --primary: 220 14% 4%;
+    --primary-foreground: 220 14% 96%;
+    --secondary: 40 18% 93%;
+    --secondary-foreground: 220 14% 4%;
+    --muted: 220 10% 15%;
+    --muted-foreground: 220 8% 65%;
+    --accent: 82 93% 73%;
+    --accent-foreground: 220 14% 4%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 220 10% 20%;
+    --input: 220 10% 20%;
+    --ring: 82 93% 73%;
+    --radius: 0rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    line-height: 0.92;
+  }
+}
+
+@layer components {
+  .heading-hero {
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    line-height: 0.9;
+  }
+  
+  .heading-section {
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    line-height: 0.95;
+  }
+  
+  .heading-card {
+    font-size: clamp(1.25rem, 2vw, 1.75rem);
+    line-height: 1.1;
+  }
+  
+  .body-large {
+    font-size: clamp(1rem, 1.5vw, 1.25rem);
+    line-height: 1.6;
+    font-weight: 400;
+  }
+  
+  .body-small {
+    font-size: clamp(0.875rem, 1vw, 1rem);
+    line-height: 1.5;
+    font-weight: 400;
+  }
+  
+  .micro-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+  }
+  
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-8 py-4 bg-accent text-accent-foreground font-semibold text-sm uppercase tracking-wider transition-all duration-300;
+  }
+  
+  .btn-primary:hover {
+    @apply transform -translate-y-0.5;
+    box-shadow: 0 8px 24px rgba(199, 252, 119, 0.25);
+  }
+  
+  .btn-secondary {
+    @apply inline-flex items-center justify-center px-8 py-4 border-2 border-white text-white font-semibold text-sm uppercase tracking-wider transition-all duration-300;
+  }
+  
+  .btn-secondary:hover {
+    @apply bg-white text-background;
+  }
+  
+  .diagonal-band-left {
+    clip-path: polygon(0 0, 100% 0, 72% 100%, 0 100%);
+  }
+  
+  .diagonal-band-right {
+    clip-path: polygon(28% 0, 100% 0, 100% 100%, 0 100%);
+  }
+  
+  .diagonal-band-top-left {
+    clip-path: polygon(0 0, 100% 0, 55% 100%, 0 85%);
+  }
+  
+  .grain-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.04;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  }
+  
+  .image-cool-grade {
+    filter: saturate(0.75) contrast(1.05);
+  }
+  
+  .section-pinned {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+  }
+  
+  .nav-link {
+    @apply relative text-white text-sm font-medium uppercase tracking-wider transition-colors duration-300;
+  }
+  
+  .nav-link::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-0 h-px bg-accent transition-all duration-300;
+  }
+  
+  .nav-link:hover::after {
+    @apply w-full;
+  }
+  
+  .card-dark {
+    @apply bg-[#0B0C0F] text-white p-8;
+  }
+  
+  .form-input {
+    @apply w-full px-4 py-3 bg-white border-0 text-background placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-accent;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
